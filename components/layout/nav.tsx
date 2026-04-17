@@ -10,6 +10,7 @@ import { Button } from "@/components/ui/button";
 import { Icon } from "@/components/ui/icon";
 import { SchemeToggle } from "@/components/ui/scheme-toggle";
 import { SoundToggle } from "@/components/ui/sound-toggle";
+import { CommandPalette } from "@/components/layout/command-palette";
 
 function isActive(pathname: string, href: string) {
   if (href === "/") return pathname === "/";
@@ -99,6 +100,7 @@ export function Nav() {
 
           {/* Right: CTA + toggle + hamburger */}
           <div className="flex items-center gap-3">
+            <CommandPalette />
             {siteConfig.features.soundToggle && (
               <SoundToggle className="hidden sm:inline-flex" />
             )}
