@@ -1,25 +1,29 @@
 import type { Metadata } from "next";
 import { PageHeader } from "@/components/layout/page-header";
 import { Container } from "@/components/ui/container";
+import { PortfolioGrid } from "@/components/portfolio/category-filter";
+import { getAllPosts, type PortfolioFrontmatter } from "@/lib/mdx";
 
-export const metadata: Metadata = { title: "Portfolio" };
+export const metadata: Metadata = {
+  title: "Portfolio",
+  description: "A selection of recent work.",
+};
 
-export default function PortfolioIndex() {
+export default async function PortfolioIndex() {
+  const posts = await getAllPosts<PortfolioFrontmatter>("portfolio");
+
   return (
     <>
       <PageHeader
         title="Portfolio"
-        subtitle="A selection of recent work."
+        subtitle="A selection of recent work — brands, products, and experiments."
         crumbs={[
           { label: "Home", href: "/" },
           { label: "Portfolio" },
         ]}
       />
       <Container className="py-16">
-        <p className="text-[var(--jkd-text)]">
-          Portfolio grid coming in the next iteration — filterable categories,
-          cover images, and case studies.
-        </p>
+        <PortfolioGrid posts={posts} />
       </Container>
     </>
   );

@@ -3,9 +3,23 @@ import { Container } from "@/components/ui/container";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { Icon } from "@/components/ui/icon";
+import { PostCard } from "@/components/blog/post-card";
+import { PortfolioCard } from "@/components/portfolio/portfolio-card";
 import { siteConfig } from "@/lib/site";
+import {
+  getAllPosts,
+  type BlogFrontmatter,
+  type PortfolioFrontmatter,
+} from "@/lib/mdx";
 
-export default function HomePage() {
+export default async function HomePage() {
+  const [recentPosts, recentWork] = await Promise.all([
+    getAllPosts<BlogFrontmatter>("blog"),
+    getAllPosts<PortfolioFrontmatter>("portfolio"),
+  ]);
+  const topPosts = recentPosts.slice(0, 3);
+  const topWork = recentWork.slice(0, 3);
+
   return (
     <>
       {/* Hero */}
@@ -94,6 +108,62 @@ export default function HomePage() {
           </div>
         </Container>
       </section>
+
+      {/* Recent work */}
+      {topWork.length > 0 && (
+        <section className="border-t border-[var(--jkd-border)] py-20">
+          <Container>
+            <div className="mb-10 flex items-end justify-between gap-4">
+              <div>
+                <Badge icon={<Icon name="folder" size="xs" />}>Selected work</Badge>
+                <h2 className="mt-4 max-w-[20ch] text-display-3 text-[var(--jkd-heading)]">
+                  Recent projects
+                </h2>
+              </div>
+              <Button
+                href="/portfolio"
+                variant="simple"
+                iconRight={<Icon name="arrow-right" size="sm" />}
+              >
+                All work
+              </Button>
+            </div>
+            <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+              {topWork.map((post) => (
+                <PortfolioCard key={post.slug} post={post} />
+              ))}
+            </div>
+          </Container>
+        </section>
+      )}
+
+      {/* Recent writing */}
+      {topPosts.length > 0 && (
+        <section className="border-t border-[var(--jkd-border)] py-20">
+          <Container>
+            <div className="mb-10 flex items-end justify-between gap-4">
+              <div>
+                <Badge icon={<Icon name="page" size="xs" />}>Writing</Badge>
+                <h2 className="mt-4 max-w-[20ch] text-display-3 text-[var(--jkd-heading)]">
+                  Recent notes
+                </h2>
+              </div>
+              <Button
+                href="/blog"
+                variant="simple"
+                iconRight={<Icon name="arrow-right" size="sm" />}
+              >
+                All posts
+              </Button>
+            </div>
+            <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+              {topPosts.map((post) => (
+                <PostCard key={post.slug} post={post} />
+              ))}
+            </div>
+          </Container>
+        </section>
+      )}
 
       {/* Quick links */}
       <section className="border-t border-[var(--jkd-border)] py-20">

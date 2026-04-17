@@ -1,0 +1,44 @@
+---
+title: Design tokens, not just variables
+date: 2026-03-22
+description: The small mindset shift that turns CSS custom properties from "variables" into "tokens" — and why it matters once you have more than one theme.
+author: Josh
+tags: [design-systems, css]
+---
+
+A **variable** says "I hold a value."
+A **token** says "I describe an intent."
+
+It's the same keyword in CSS, but treating them differently changes how your
+design system scales.
+
+## Two levels of tokens
+
+1. **Primitive tokens** — raw values. `--gray-900: #1a1a1f`.
+2. **Semantic tokens** — what you actually use in components.
+   `--heading: var(--gray-900)`.
+
+Components only reference *semantic* tokens. That way, when you add a light
+mode or a new brand, you only retarget the semantic layer.
+
+## Why it matters
+
+When every component hardcodes `color: var(--gray-900)`, you can't change
+theme without touching every component. When they all say
+`color: var(--heading)`, you flip one file.
+
+## Doing this with Tailwind
+
+Tailwind's `@apply` + arbitrary values is great, but for themed systems I
+reach for a CSS var → Tailwind color mapping:
+
+```ts
+// tailwind.config.ts
+colors: {
+  heading: "var(--heading)",
+  body:    "var(--text)",
+}
+```
+
+Now `text-heading` and `bg-bg-secondary` are first-class utilities that
+automatically respond to the active scheme.

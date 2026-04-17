@@ -1,0 +1,58 @@
+---
+title: MDX in Next.js App Router, without the sharp edges
+date: 2026-02-09
+description: A pragmatic setup for MDX-based blogs in the App Router using next-mdx-remote/rsc, gray-matter, and reading-time — no bundler config required.
+author: Josh
+tags: [nextjs, mdx, content]
+---
+
+The App Router has a few ways to do MDX. The cleanest for blogs and
+case-studies is **`next-mdx-remote/rsc`**, because:
+
+- It compiles on the server, inside a React Server Component.
+- It gives you typed frontmatter via `gray-matter`.
+- It works with remark/rehype plugins out of the box.
+- You don't need to configure the Next bundler for `.mdx` pages.
+
+## Directory layout
+
+```
+content/
+  blog/
+    my-post.mdx
+lib/
+  mdx.ts
+app/
+  blog/
+    page.tsx
+    [slug]/page.tsx
+```
+
+## Reading files
+
+```ts
+// lib/mdx.ts
+import fs from "node:fs/promises";
+import matter from "gray-matter";
+
+export async function getPost(slug: string) {
+  const raw = await fs.readFile(`content/blog/${slug}.mdx`, "utf8");
+  const { data, content } = matter(raw);
+  return { frontmatter: data, content };
+}
+```
+
+## Rendering
+
+```tsx
+import { MDXRemote } from "next-mdx-remote/rsc";
+import { mdxComponents } from "@/components/mdx/mdx-components";
+
+export default async function Page({ params }) {
+  const { slug } = await params;
+  const post = await getPost(slug);
+  return <MDXRemote source={post.content} components={mdxComponents} />;
+}
+```
+
+That's it. Pair this with `generateStaticParams` and you get SSG for free.

@@ -1,0 +1,29 @@
+---
+title: Monogram Portfolio
+date: 2026-04-10
+description: A port of the Monogram WordPress theme into a modern Next.js stack — the very site you're reading.
+category: Web
+client: Personal
+role: Design & Development
+year: 2026
+tech: [Next.js, TypeScript, Tailwind CSS, Framer Motion, MDX]
+featured: true
+---
+
+## Brief
+
+Take a hand-crafted PHP theme and keep its design DNA while moving to a
+React-first, typed, statically-rendered stack.
+
+## Outcome
+
+- All JKD design tokens ported 1:1 to CSS variables.
+- Tailwind config wired to the tokens as first-class utilities.
+- Root layout, nav (with animated mobile overlay), footer, and runtime FX rebuilt in React.
+- MDX pipeline for blog, portfolio, and FAQ content.
+
+## Highlights
+
+- **Zero-flash theme toggle.** A 6-line boot script sets the scheme before first paint.
+- **No bundler config for MDX.** Everything compiles in RSCs via `next-mdx-remote/rsc`.
+- **Motion primitives.** `<PageTransition>` wraps children in `AnimatePresence` keyed on `pathname` for a tight, non-janky feel.

@@ -1,0 +1,59 @@
+---
+title: Porting Monogram from WordPress to Next.js
+date: 2026-04-17
+description: A field report on turning a beautifully-crafted PHP theme into a typed, componentized React app — without losing the design DNA.
+author: Josh
+tags: [nextjs, design-systems, notes]
+featured: true
+---
+
+I really liked the **Monogram** WordPress theme by JKD — the design system,
+the dark/light scheme dance, the small motion touches. The problem is I
+don't ship PHP.
+
+This post is a running log of how I rebuilt it in Next.js.
+
+## The approach
+
+I split the port into the parts that travel well and the parts that don't.
+
+**Travels well**
+
+- CSS custom properties — the whole color/typography/radii token system maps
+  straight into `:root` and `[data-color-scheme="light"]`.
+- HTML structure of components — buttons, badges, breadcrumbs, cards.
+- Icons — Iconoir is pure CSS with inline SVG data URIs, it just works.
+- Fonts — GeneralSans is self-hosted woff2, copy-paste.
+
+**Doesn't travel**
+
+- WordPress Customizer → a typed `siteConfig` object.
+- `wp_nav_menu` + `JKDWalker` → a React `<Nav>` component with its own state.
+- Custom post types + ACF → MDX files with frontmatter.
+- `Barba.js` transitions → Framer Motion's `AnimatePresence` on `pathname`.
+
+## Mapping tokens
+
+Every `--jkd-*` variable from Monogram lives verbatim in `app/globals.css`.
+The light scheme uses the original `[data-color-scheme="light"]` selector so
+the existing CSS keeps working. Tailwind then maps them as utilities:
+
+```ts
+colors: {
+  accent: "rgb(var(--jkd-accent-rgb) / <alpha-value>)",
+  bg: "var(--jkd-bg)",
+  heading: "var(--jkd-heading)",
+  body: "var(--jkd-text)",
+}
+```
+
+This keeps the design under one source of truth.
+
+## What I'm doing next
+
+- Add the full UI Kit page showcasing every primitive.
+- Upgrade the preloader with the scan lines and counter.
+- Wire up Algolia for search.
+- Add a custom cursor.
+
+More soon.
