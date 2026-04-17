@@ -65,7 +65,7 @@ export const siteConfig = {
     grain: true,
     scrollToTop: true,
     cursor: true,
-    soundToggle: false,
+    soundToggle: true,
     schemeToggle: true,
     schemeDefault: "dark" as "dark" | "light",
   },

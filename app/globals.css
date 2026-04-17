@@ -353,6 +353,55 @@
 }
 
 /* ─────────────────────────────────────────────
+   Custom cursor
+   ──────────────────────────────────────────── */
+html.jkd-has-cursor,
+html.jkd-has-cursor * {
+  cursor: none;
+}
+html.jkd-has-cursor input,
+html.jkd-has-cursor textarea,
+html.jkd-has-cursor [contenteditable="true"] {
+  cursor: text;
+}
+
+.jkd-cursor-dot,
+.jkd-cursor-ring {
+  mix-blend-mode: difference;
+}
+
+.jkd-cursor-dot.is-visible,
+.jkd-cursor-ring.is-visible {
+  opacity: 1;
+}
+
+.jkd-cursor-ring.is-hover {
+  width: 52px;
+  height: 52px;
+  background-color: rgba(var(--jkd-accent-rgb), 0.15);
+  border-color: rgb(var(--jkd-accent-rgb));
+}
+
+.jkd-cursor-dot.is-hover {
+  opacity: 0;
+}
+
+.jkd-cursor-ring.is-pressed {
+  width: 22px;
+  height: 22px;
+}
+
+.jkd-cursor-dot.is-hidden-by-target,
+.jkd-cursor-ring.is-hidden-by-target {
+  opacity: 0 !important;
+}
+
+/* Lock body scroll while preloader is up */
+html.jkd-loading body {
+  overflow: hidden;
+}
+
+/* ─────────────────────────────────────────────
    Reduced motion
    ──────────────────────────────────────────── */
 @media (prefers-reduced-motion: reduce) {

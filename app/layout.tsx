@@ -2,11 +2,13 @@ import type { Metadata, Viewport } from "next";
 import "./globals.css";
 
 import { ThemeProvider } from "@/components/providers/theme-provider";
+import { SoundProvider } from "@/components/providers/sound-provider";
 import { Nav } from "@/components/layout/nav";
 import { Footer } from "@/components/layout/footer";
 import { Grain } from "@/components/fx/grain";
 import { ScrollToTop } from "@/components/fx/scroll-to-top";
 import { Preloader } from "@/components/fx/preloader";
+import { Cursor } from "@/components/fx/cursor";
 import { PageTransition } from "@/components/fx/page-transition";
 import { siteConfig } from "@/lib/site";
 
@@ -59,18 +61,21 @@ export default function RootLayout({
       </head>
       <body>
         <ThemeProvider defaultTheme={siteConfig.features.schemeDefault}>
-          {siteConfig.features.preloader && <Preloader />}
-          {siteConfig.features.grain && <Grain />}
+          <SoundProvider>
+            {siteConfig.features.preloader && <Preloader />}
+            {siteConfig.features.grain && <Grain />}
+            {siteConfig.features.cursor && <Cursor />}
 
-          <Nav />
+            <Nav />
 
-          <main id="content" className="min-h-screen">
-            <PageTransition>{children}</PageTransition>
-          </main>
+            <main id="content" className="min-h-screen">
+              <PageTransition>{children}</PageTransition>
+            </main>
 
-          <Footer />
+            <Footer />
 
-          {siteConfig.features.scrollToTop && <ScrollToTop />}
+            {siteConfig.features.scrollToTop && <ScrollToTop />}
+          </SoundProvider>
         </ThemeProvider>
       </body>
     </html>

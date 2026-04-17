@@ -9,6 +9,7 @@ import { cn } from "@/lib/cn";
 import { Button } from "@/components/ui/button";
 import { Icon } from "@/components/ui/icon";
 import { SchemeToggle } from "@/components/ui/scheme-toggle";
+import { SoundToggle } from "@/components/ui/sound-toggle";
 
 function isActive(pathname: string, href: string) {
   if (href === "/") return pathname === "/";
@@ -98,6 +99,9 @@ export function Nav() {
 
           {/* Right: CTA + toggle + hamburger */}
           <div className="flex items-center gap-3">
+            {siteConfig.features.soundToggle && (
+              <SoundToggle className="hidden sm:inline-flex" />
+            )}
             <SchemeToggle className="hidden sm:inline-flex" />
 
             <Button
@@ -205,7 +209,10 @@ export function Nav() {
                     </a>
                   ))}
                 </nav>
-                <SchemeToggle />
+                <div className="flex items-center gap-2">
+                  {siteConfig.features.soundToggle && <SoundToggle />}
+                  <SchemeToggle />
+                </div>
               </div>
             </div>
           </motion.div>
