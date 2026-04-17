@@ -1,0 +1,26 @@
+{
+  "nav": {
+    "home": "Home",
+    "portfolio": "Portfolio",
+    "blog": "Writing",
+    "faq": "FAQ"
+  },
+  "cta": {
+    "contact": "Contact Me",
+    "seeWork": "See my work",
+    "readBlog": "Read the blog"
+  },
+  "footer": {
+    "email": "Email",
+    "location": "Location",
+    "status": "Status",
+    "localTime": "Local time"
+  },
+  "search": {
+    "placeholder": "Search...",
+    "resultsFor": "Results for {q}"
+  },
+  "errors": {
+    "notFound": "Page not found."
+  }
+}
