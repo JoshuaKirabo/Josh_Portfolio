@@ -88,7 +88,7 @@ export default async function HomePage() {
             {[
               { icon: "design-pencil", title: "Product Design" },
               { icon: "code", title: "Full-stack Development" },
-              { icon: "phone-mobile", title: "Mobile Apps" },
+              { icon: "smartphone-device", title: "Mobile Apps" },
               { icon: "color-filter", title: "Branding" },
               { icon: "sparks", title: "AI / ML Features" },
               { icon: "settings", title: "DevOps & Infra" },

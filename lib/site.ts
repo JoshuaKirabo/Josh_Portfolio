@@ -42,10 +42,16 @@ export const siteConfig = {
   },
 
   social: [
-    { label: "GitHub", url: "https://github.com", icon: "github" },
-    { label: "LinkedIn", url: "https://linkedin.com", icon: "linkedin" },
-    { label: "X", url: "https://x.com", icon: "twitter" },
-    { label: "Dribbble", url: "https://dribbble.com", icon: "dribbble" },
+    {
+      label: "GitHub",
+      url: "https://github.com/JoshuaKirabo",
+      icon: "github",
+    },
+    {
+      label: "LinkedIn",
+      url: "https://www.linkedin.com/in/joshua-kisaku-kirabo",
+      icon: "linkedin",
+    },
   ] satisfies SocialItem[],
 
   footer: {

@@ -279,6 +279,15 @@
     font-size: var(--jkd-font-xs-size);
     line-height: var(--jkd-font-xs-line);
   }
+  .fw-regular {
+    font-weight: var(--jkd-r-fw);
+  }
+  .fw-medium {
+    font-weight: var(--jkd-m-fw);
+  }
+  .fw-bold {
+    font-weight: var(--jkd-b-fw);
+  }
 
   /* ── Plus-icon divider (from Monogram) ── */
   .plus-icon {
@@ -333,6 +342,14 @@
     overflow: hidden;
     position: relative;
   }
+}
+
+/* ─────────────────────────────────────────────
+   Keyframes
+   ──────────────────────────────────────────── */
+@keyframes jkd-pulse {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0; }
 }
 
 /* ─────────────────────────────────────────────

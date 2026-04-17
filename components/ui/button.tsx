@@ -78,7 +78,18 @@ export const Button = forwardRef<HTMLElement, ButtonProps>(function Button(
     <>
       {iconLeft && <span className="shrink-0">{iconLeft}</span>}
       <span>{children}</span>
-      {iconRight && <span className="shrink-0">{iconRight}</span>}
+      {loading ? (
+        <span
+          aria-hidden
+          className="shrink-0 inline-flex items-end gap-[3px]"
+        >
+          <span className="h-1.5 w-1.5 animate-[jkd-pulse_1.2s_ease-in-out_-0.4s_infinite] rounded-full bg-current" />
+          <span className="h-1.5 w-1.5 animate-[jkd-pulse_1.2s_ease-in-out_-0.2s_infinite] rounded-full bg-current" />
+          <span className="h-1.5 w-1.5 animate-[jkd-pulse_1.2s_ease-in-out_0s_infinite] rounded-full bg-current" />
+        </span>
+      ) : (
+        iconRight && <span className="shrink-0">{iconRight}</span>
+      )}
     </>
   );
 

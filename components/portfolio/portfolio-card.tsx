@@ -23,7 +23,7 @@ export function PortfolioCard({ post }: { post: Post<PortfolioFrontmatter> }) {
           />
         ) : (
           <div className="flex h-full items-center justify-center text-[var(--jkd-text)]">
-            <Icon name="image" size="xl" />
+            <Icon name="media-image" size="xl" />
           </div>
         )}
 
